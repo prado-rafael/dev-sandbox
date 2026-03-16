@@ -1,0 +1,30 @@
+{
+  "name": "Dev Sandbox",
+
+  "dockerComposeFile": "docker-compose.yml",
+
+  "service": "workspace",
+
+  "workspaceFolder": "/workspace",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.insertFinalNewline": true,
+        "files.trimTrailingWhitespace": true,
+        "editor.guides.bracketPairs": true,
+        "editor.bracketPairColorization.enabled": true,
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.confirmOnExit": "hasChildProcesses",
+        "terminal.integrated.scrollback": 50000,
+        "remote.autoForwardPorts": false,
+        "git.blame.editorDecoration.enabled": true
+      },
+      "extensions": [
+        "anthropic.claude-code",
+        "editorconfig.editorconfig",
+        "github.copilot-chat"
+      ]
+    }
+  }
+}

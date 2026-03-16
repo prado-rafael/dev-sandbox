@@ -1,0 +1,41 @@
+services:
+  workspace:
+    build: .
+    tty: true
+    stdin_open: true
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/entrypoint_ready"]
+      start_interval: 1s
+      start_period: 30s
+      interval: 300s
+      timeout: 3s
+      retries: 1
+    volumes:
+      - workspace:/workspace:nocopy
+      - gh-cli-config:/root/.config/gh:nocopy
+      - claude-cli-config:/root/.config/claude:nocopy
+      # SSH agent forwarding for git operations (clone, push, pull).
+      # NOTE: /run/host-services/ssh-auth.sock is default for macOS with Docker Desktop.
+      # For Linux, set SSH_AUTH_SOCK_HOST in .env to the host's SSH_AUTH_SOCK path.
+      - type: bind
+        source: ${SSH_AUTH_SOCK_HOST:-/run/host-services/ssh-auth.sock}
+        target: /ssh-agent
+        bind:
+          create_host_path: false
+      # Git config: mount host's .gitconfig so the entrypoint can copy settings.
+      - type: bind
+        source: ${GITCONFIG_PATH:-~/.gitconfig}
+        target: /tmp/host-gitconfig
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      SSH_AUTH_SOCK: /ssh-agent
+    env_file:
+      - path: .env
+        required: false
+
+volumes:
+  workspace:
+  gh-cli-config:
+  claude-cli-config:
